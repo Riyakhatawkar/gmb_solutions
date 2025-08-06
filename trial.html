@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMB Composition</title>
+    <style>
+        /* A simple reset and font for the demo */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        /* 
+          1. THE PARENT CONTAINER
+          - Acts as the "canvas" for our composition.
+          - 'position: relative' is ESSENTIAL. It creates the coordinate
+            system for all the absolutely positioned children inside it.
+        */
+        .gmb-composition {
+            position: relative;
+            width: 600px;
+            height: 450px;
+        }
+
+        /* 
+          2. GENERAL STYLING FOR ALL FLOATING CARDS/ICONS
+          - 'position: absolute' allows us to place them precisely within the parent.
+          - A soft shadow and rounded corners are applied to all cards.
+        */
+        .gmb-composition > div {
+            position: absolute;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Add a subtle hover effect to all children */
+        .gmb-composition > div:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        /*
+          3. STYLING FOR EACH OF THE 5 CHILD DIVS
+          - We use top/left/right/bottom to position them.
+          - We use z-index to control the stacking order.
+            (Higher z-index = on top)
+        */
+
+        /* Child 1: The Laptop Screen (Base Layer) */
+        .composition-screen {
+            width: 85%;
+            height: 85%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-image: url('https://i.imgur.com/GzC0m7q.png'); /* A placeholder map image */
+            background-size: cover;
+            background-position: center;
+            z-index: 1; /* It's at the very back */
+            display: flex; /* To center the pin inside it */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The map pin is an image INSIDE the screen div */
+        .composition-screen img {
+            width: 80px;
+            height: auto;
+            /* The map pin doesn't need a shadow or background */
+            box-shadow: none; 
+            background: none;
+        }
+
+        /* Child 2: "Ratings" Card */
+        .composition-card-ratings {
+            top: 20px;
+            left: 0;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3; /* Above the screen and pin */
+        }
+        .composition-card-ratings img {
+            width: 36px;
+        }
+        .composition-card-ratings .text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .composition-card-ratings .stars {
+            color: #FFC700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Child 3: "My Business" Card */
+        .composition-card-mybiz {
+            top: 40px;
+            right: 0;
+            width: 250px;
+            height: 280px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3; /* Same level as ratings card */
+        }
+        .composition-card-mybiz .header-img {
+            width: 100%;
+            height: 120px;
+            background-color: #f0f2f5;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            /* Placeholder for the small map header */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M22.5 9.5a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1H5.5a.5.5 0 010 1h1zM4.5 9.5a.5.5 0 010-1h-1a.5.5 0 010 1h1zm-2 0a.5.5 0 010-1h-1a.5.5 0 010 1h1zM.5 9.5a.5.5 0 010-1H-.5a.5.5 0 010 1h1zM24 .5a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1zm1 2a.5.5 0 011 0v1a.5.5 0 01-1 0v-1z' fill='%23ccc'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+        .composition-card-mybiz .google-logo {
+            width: 100px;
+            margin-top: 10px;
+        }
+        .composition-card-mybiz .my-business-text {
+            color: #5f6368;
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+        
+        /* Child 4: The "Storefront" Icon */
+        .composition-icon-storefront {
+            bottom: 20px;
+            left: 30px;
+            width: 130px;
+            height: 130px;
+            padding: 15px;
+            background-color: #4285F4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 3; /* Same level as other cards */
+        }
+        .composition-icon-storefront .awning {
+            width: 100%;
+            height: 30px;
+            background: #1A73E8;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 4px solid #1558B3;
+        }
+        .composition-icon-storefront .store-g {
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        /* Child 5: The "Review" Card */
+        .composition-card-review {
+            bottom: 30px;
+            right: -25px; /* Position it slightly outside */
+            width: 280px;
+            padding: 15px;
+            font-size: 0.9rem;
+            z-index: 4; /* On top of everything else */
+        }
+        .composition-card-review .review-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+        .composition-card-review .stars { color: #FFC700; }
+        .composition-card-review .review-body {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .composition-card-review .review-footer {
+            display: flex;
+            justify-content: space-between;
+            color: #5f6368;
+            font-size: 0.8rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- This is the single parent div -->
+    <div class="gmb-composition">
+
+        <!-- Child 1: The Screen/Base -->
+        <div class="composition-screen">
+            <img src="https://www.gstatic.com/images/branding/product/2x/maps_pin_48dp.png" alt="Google Maps Pin">
+        </div>
+
+        <!-- Child 2: "Ratings" Card -->
+        <div class="composition-card-ratings">
+            <img src=google.png" alt="Google G Logo">
+            <div>
+                <div class="text">Ratings</div>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+
+        <!-- Child 3: "My Business" Card -->
+        <div class="composition-card-mybiz">
+            <div class="header-img"></div>
+            <div class="stars" style="color: #FFC700; font-size: 1.1rem; letter-spacing: 2px;">★★★★★</div>
+            <img class="google-logo" src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google Logo">
+            <div class="my-business-text">My Business</div>
+        </div>
+
+        <!-- Child 4: "Storefront" Icon -->
+        <div class="composition-icon-storefront">
+            <div class="awning"></div>
+            <div class="store-g">G</div>
+        </div>
+
+        <!-- Child 5: "Review" Card -->
+        <div class="composition-card-review">
+            <div class="review-header">
+                <span>Gram Smith</span>
+                <span class="stars">★★★★★</span>
+            </div>
+            <div class="review-body"></div>
+            <div class="review-footer">
+                <span>↩ Reply</span>
+                <span>💬 1・7 hours ago</span>
+            </div>
+        </div>
+        
+    </div>
+
+</body>
+</html>

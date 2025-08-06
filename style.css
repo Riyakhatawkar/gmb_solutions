@@ -204,6 +204,7 @@ h1, h2, h3 {
     animation: reveal-line 1s forwards;
     animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
 @keyframes reveal-line {
     to {
         opacity: 1;
@@ -1051,7 +1052,227 @@ h1, h2, h3 {
         /* CTA Section */
         .cta { text-align: center; background-color: var(--primary-bg); }
         
-        /* Footer */
+        /* ========================================================= */
+/* --- CONTACT SECTION STYLES (INTEGRATED) --- */
+/* ========================================================= */
+
+.contact-page-section {
+    padding-top: 10rem;
+    padding-bottom: 6rem;
+    display: flex;
+    align-items: center;
+    /* Removed min-height to allow it to fit naturally as a page section */
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--secondary-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif; /* Ensure font is inherited */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px -2px var(--glow-color);
+}
+
+.contact-info-column h3 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    font-family: 'Playfair Display', serif; /* Ensure font consistency */
+}
+
+.contact-info-list {
+    list-style: none;
+    padding: 0;
+}
+
+.contact-info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info-icon {
+    color: var(--accent-color);
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.contact-info-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.contact-info-text {
+    font-size: 1rem;
+}
+
+.contact-info-text a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    height: 250px;
+    margin-top: 2rem;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    filter: invert(1) grayscale(0.8) hue-rotate(180deg);
+}
+
+/* ========================================================= */
+/* --- NEW & IMPROVED FAQ SECTION STYLES --- */
+/* ========================================================= */
+
+.faq-section {
+    background-color: var(--primary-bg);
+}
+
+.faq-accordion {
+    max-width: 850px; /* Slightly wider for a better feel */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* Reduced gap for a tighter list look */
+}
+
+.faq-item {
+    background-color: transparent; /* Make the item itself transparent */
+    border-radius: 12px;
+    border: 1px solid var(--border-color); /* A subtle border for each item */
+    transition: background-color 0.3s ease;
+    overflow: hidden;
+}
+
+.faq-item:hover {
+    background-color: rgba(255, 255, 255, 0.03); /* Subtle glow on hover */
+}
+
+/* The active item gets a background and a glow */
+.faq-item.active {
+    background-color: var(--secondary-bg);
+    border-color: #444; /* Slightly lighter border when active */
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-secondary); /* Muted color by default */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+    color: var(--text-primary);
+}
+
+.faq-item.active .faq-question {
+    color: var(--accent-color); /* Highlight color for active question */
+    font-weight: 600;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+}
+
+/* The content of the answer */
+.faq-answer p {
+    padding: 0 1.75rem 1.5rem; /* Adjust padding */
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    border-top: 1px solid var(--border-color); /* Separator line */
+    padding-top: 1.5rem; /* Space above the text */
+}
+
+/* --- Redesigned Icon Styling --- */
+.faq-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.faq-icon::before,
+.faq-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    background-color: currentColor; /* Inherits color from parent (.faq-question) */
+    border-radius: 1px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease-out;
+}
+
+/* This creates the vertical bar of the '+' */
+.faq-icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* When active, the vertical bar disappears */
+.faq-item.active .faq-icon::after {
+    transform: translate(-50%, -50%) rotate(0deg) scaleX(0);
+}
+.faq-item.active .faq-icon {
+    transform: rotate(360deg);
+}
+
+
+/* --- JavaScript Driven State --- */
+.faq-item.active .faq-answer {
+    max-height: 500px; /* A large enough value to show all content */
+    transition: max-height 0.7s ease-in-out;
+}/* Footer */
         .main-footer {
             background-color: var(--secondary-bg);
             padding: 5rem 0;
